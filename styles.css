@@ -1,0 +1,318 @@
+:root {
+  color-scheme: dark;
+  --text: #f9fcff;
+  --muted: #d3e2ef;
+  --ice: #c9e5ff;
+  --line: #d5eeff57;
+  --card-width: 34rem;
+  --heading-font: Georgia, serif;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: #192f46;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none; }
+
+body {
+  margin: 0;
+  isolation: isolate;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #10243b8c 0%, #10243b26 48%, transparent 76%),
+    url("zimniy-les-wide.jpg") center 22% / cover no-repeat;
+  content: "";
+}
+
+.snowfall {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -1.5rem;
+  left: var(--x);
+  color: #e6f4ffca;
+  font: normal var(--size) / 1 system-ui, sans-serif;
+  text-shadow: 0 0 7px #ccecff99;
+  animation: snowfall var(--time) linear var(--delay) infinite;
+}
+
+@keyframes snowfall {
+  from { transform: translate3d(0, 0, 0) rotate(0); }
+  to { transform: translate3d(var(--drift), calc(100dvh + 3rem), 0) rotate(135deg); }
+}
+
+.scene {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: clamp(24px, 5vh, 60px);
+  min-height: 100svh;
+  padding: clamp(24px, 7vh, 72px) clamp(20px, 7vw, 112px);
+  padding-inline-start: clamp(36px, 13vw, 220px);
+}
+
+.scene-title {
+  margin: 0;
+  font: normal clamp(3rem, 6.5vw, 6.5rem) / 0.94 var(--heading-font);
+  letter-spacing: -0.045em;
+  text-shadow: 0 3px 24px #0e223c80;
+}
+
+.card-window {
+  width: min(100%, var(--card-width));
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 2% 0%, #e1f1ff33, transparent 53%),
+    radial-gradient(ellipse at 100% 100%, #a7d6ff24, transparent 46%),
+    linear-gradient(145deg, #284561ed, #152e47f0);
+  box-shadow:
+    inset 0 0 0 3px #d1e8ff12,
+    inset 0 0 34px #c5e7ff14,
+    0 16px 48px #071a3359;
+  animation: window-open 550ms ease-out both;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .card-window {
+    background:
+      radial-gradient(ellipse at 2% 0%, #e1f1ff42, transparent 53%),
+      radial-gradient(ellipse at 100% 100%, #a7d6ff33, transparent 46%),
+      linear-gradient(145deg, #1d3854b8, #12273ed9);
+    backdrop-filter: blur(16px) saturate(115%);
+  }
+}
+
+.slides {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 10px 10px 0;
+  padding: 4px;
+  border: 1px solid #d5eeff38;
+  border-radius: 14px;
+  background: #0e26385c;
+}
+
+button, input { font: inherit; }
+
+button {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.slides button {
+  padding: 5px 2px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--muted);
+  background: transparent;
+  font-size: clamp(0.7rem, 2.8vw, 0.9rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.slides button:hover { background: #d7edff1c; }
+
+.slides button[aria-selected="true"] {
+  border-color: #e0f3ff7a;
+  color: #142a40;
+  background: linear-gradient(155deg, #eef8ff, #b5d7ee);
+  box-shadow: inset 0 1px 5px #fff9, 0 2px 8px #081a304d;
+}
+
+:focus-visible {
+  outline: 2px solid #fff4d8;
+  outline-offset: 3px;
+}
+
+.slide-panels {
+  display: grid;
+  min-height: 18rem;
+  padding: clamp(15px, 4vw, 24px);
+}
+
+.panel {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: 13px;
+  min-width: 0;
+}
+
+/* Include every slide in the shared grid size while only the active one can be seen or focused. */
+.panel[hidden] { visibility: hidden; }
+
+.panel:not([hidden]) { animation: window-open 340ms ease-out both; }
+
+h2 {
+  margin: 0;
+  font: normal clamp(1.55rem, 4.5vw, 2.05rem) / 1.14 var(--heading-font);
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.89rem;
+}
+
+.name-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+input, .action {
+  min-height: 44px;
+  padding: 9px 11px;
+  border-radius: 9px;
+}
+
+input {
+  flex: 1 1 7rem;
+  min-width: 0;
+  border: 1px solid #cae7ff8c;
+  color: var(--text);
+  background: #0e253cb3;
+}
+
+.action {
+  flex: 1 0 auto;
+  border: 1px solid #f1f9ff87;
+  color: #132d44;
+  background: linear-gradient(155deg, #edf8ff, #b5d7ee);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.action:hover { background: #eef9ff; }
+
+.greeting-message p {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #d5eeff38;
+  border-radius: 11px;
+  color: var(--text);
+  background: #102b4270;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.greeting-message p[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.greeting-message strong { display: block; }
+
+.greeting-message p:not([hidden]) { animation: window-open 300ms ease-out both; }
+
+.gift-image {
+  display: block;
+  width: 100%;
+  height: clamp(9rem, 24vh, 12.5rem);
+  border: 1px solid #d5eeff38;
+  border-radius: 12px;
+  background: radial-gradient(ellipse, #1e3e39, #102821);
+  object-fit: contain;
+}
+
+.wish-button {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-height: 7rem;
+  padding: 12px 14px;
+  border: 1px solid #cae7ff8c;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--text);
+  background: linear-gradient(135deg, #c8e8ff26, #0d253e99);
+  box-shadow: inset 0 0 15px #bde8ff21;
+}
+
+.wish-button:hover { background: #325572; }
+
+.wish-text {
+  min-height: 2.2em;
+  font: normal clamp(1.15rem, 4vw, 1.45rem) / 1.1 var(--heading-font);
+}
+
+.wish-hint {
+  color: var(--ice);
+  font-size: 0.85rem;
+}
+
+.wish-result {
+  min-height: 2.8em;
+  margin: 0;
+  color: #fff0d6;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.wish-result:not(:empty) { animation: window-open 300ms ease-out both; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes window-open {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  body::before {
+    background-image:
+      linear-gradient(160deg, #10243b80, transparent 42%, #10243b33 65%, #10243ba3),
+      url("zimniy-les.jpg");
+    background-position: 54% top;
+  }
+
+  .scene {
+    align-content: space-between;
+    justify-items: center;
+    gap: clamp(96px, 26vh, 255px);
+    padding: 26px clamp(12px, 3vw, 26px) 20px;
+  }
+
+  .scene-title {
+    width: min(100%, var(--card-width));
+    padding-inline: clamp(14px, 6vw, 40px);
+    font-size: clamp(2.2rem, 10vw, 4.25rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .scene { gap: clamp(88px, 19vh, 132px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { animation-play-state: paused; }
+
+  .card-window,
+  .panel:not([hidden]),
+  .greeting-message p:not([hidden]),
+  .wish-result:not(:empty) { animation: none; }
+}

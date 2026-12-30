@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>С Новым 2027 годом!</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snowfall" aria-hidden="true">
+    <span class="snowflake" style="--x: 4%; --size: 16px; --time: 15s; --delay: -2s; --drift: 35px">❄</span>
+    <span class="snowflake" style="--x: 12%; --size: 12px; --time: 18s; --delay: -13s; --drift: -21px">❄</span>
+    <span class="snowflake" style="--x: 21%; --size: 19px; --time: 14s; --delay: -8s; --drift: 22px">❄</span>
+    <span class="snowflake" style="--x: 29%; --size: 13px; --time: 20s; --delay: -3s; --drift: -32px">❄</span>
+    <span class="snowflake" style="--x: 37%; --size: 15px; --time: 17s; --delay: -14s; --drift: 28px">❄</span>
+    <span class="snowflake" style="--x: 45%; --size: 21px; --time: 19s; --delay: -9s; --drift: -26px">❄</span>
+    <span class="snowflake" style="--x: 54%; --size: 11px; --time: 13s; --delay: -4s; --drift: 31px">❄</span>
+    <span class="snowflake" style="--x: 61%; --size: 17px; --time: 16s; --delay: -12s; --drift: -24px">❄</span>
+    <span class="snowflake" style="--x: 69%; --size: 14px; --time: 20s; --delay: -10s; --drift: 27px">❄</span>
+    <span class="snowflake" style="--x: 77%; --size: 18px; --time: 15s; --delay: -3s; --drift: -26px">❄</span>
+    <span class="snowflake" style="--x: 85%; --size: 12px; --time: 18s; --delay: -11s; --drift: 20px">❄</span>
+    <span class="snowflake" style="--x: 94%; --size: 16px; --time: 17s; --delay: -15s; --drift: -32px">❄</span>
+  </div>
+  <main class="scene">
+    <h1 class="scene-title">С Новым <br>2027 годом!</h1>
+
+    <div class="card-window">
+      <div class="slides" role="tablist" aria-label="Слайды открытки">
+        <button id="greeting-tab" type="button" role="tab" aria-selected="true" aria-controls="greeting">Поздравление</button>
+        <button id="gift-tab" type="button" role="tab" aria-selected="false" aria-controls="gift" tabindex="-1">Подарок</button>
+        <button id="wish-tab" type="button" role="tab" aria-selected="false" aria-controls="wish" tabindex="-1">Желание</button>
+      </div>
+
+      <div class="slide-panels">
+        <section class="panel" id="greeting" role="tabpanel" aria-labelledby="greeting-tab">
+          <h2>Пожелание для тебя</h2>
+          <form id="greeting-form">
+            <label for="name">Как тебя зовут?</label>
+            <div class="name-field">
+              <input id="name" name="name" autocomplete="given-name" maxlength="60" required>
+              <button class="action" type="submit">Получить поздравление</button>
+            </div>
+          </form>
+          <div class="greeting-message" role="status">
+            <p id="greeting-message" hidden><strong id="personal-greeting">С Новым годом!</strong> Пусть в новом году будет больше уютных вечеров, встреч с любимыми людьми и дней, о которых хочется вспоминать! И пусть хватит времени на то, что радует именно тебя!</p>
+          </div>
+        </section>
+
+        <section class="panel" id="gift" role="tabpanel" aria-labelledby="gift-tab" tabindex="0" hidden>
+          <h2>Подарок для тебя</h2>
+          <img class="gift-image" src="podarok.jpg" alt="Красная коробка с золотой лентой под ёлкой с тёплыми огоньками" width="1080" height="720">
+        </section>
+
+        <section class="panel" id="wish" role="tabpanel" aria-labelledby="wish-tab" hidden>
+          <h2>Поймай желание</h2>
+          <button class="wish-button" id="wish-button" type="button" aria-label="Остановить желание">
+            <span class="wish-text" id="wish-text" aria-hidden="true">Отправиться в красивое путешествие</span>
+            <span class="wish-hint" id="wish-hint" aria-hidden="true">Нажми, чтобы остановить</span>
+          </button>
+          <p class="wish-result" id="wish-result" aria-hidden="true"></p>
+          <span class="visually-hidden" id="wish-status" role="status"></span>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
